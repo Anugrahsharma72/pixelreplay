@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+
+    <!-- Pixel Title Header -->
+    <header class="title-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1>PIXELREPLAY</h1>
+      </div>
+      <output id="statusChip" class="status-chip" aria-live="polite">BRUSH</output>
+    </header>
+
+    <!-- 1. TOP HERO: Left Tool Rail + Beveled Frame holding 16x16 Pure DOM Grid -->
+    <section class="frame-stage" aria-label="16 by 16 pixel art canvas and drawing tools">
+      <div class="left-tools px-box" role="toolbar" aria-label="Drawing tools">
+        <button type="button" data-tool="brush" class="px-btn tool-btn is-active" title="Brush (B)">BRUSH</button>
+        <button type="button" data-tool="eraser" class="px-btn tool-btn" title="Eraser (E)">ERASER</button>
+        <button type="button" data-tool="fill" class="px-btn tool-btn" title="Flood Fill (G)">FILL</button>
+      </div>
+
+      <div class="art-frame">
+        <span class="rivet tl" aria-hidden="true"></span>
+        <span class="rivet tr" aria-hidden="true"></span>
+        <span class="rivet bl" aria-hidden="true"></span>
+        <span class="rivet br" aria-hidden="true"></span>
+
+        <div class="frame-mat">
+          <div id="pixelGrid" class="pixel-grid" role="grid" aria-label="16 by 16 interactive pixel grid"></div>
+        </div>
+
+        <div class="frame-footer">
+          <span>16X16 DOM GRID</span>
+          <span id="coordReadout">XY --</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BELOW GRID: Color Palette & Custom Color Picker -->
+    <section class="palette-section px-box" aria-label="Color palette">
+      <div class="palette-head">
+        <span class="palette-title">PALETTE</span>
+        <label class="custom-color-row" for="colorPicker">
+          <input id="colorPicker" type="color" value="#ff5c8a" aria-label="Custom color picker" />
+          <span id="hexReadout">#FF5C8A</span>
+        </label>
+      </div>
+      <div id="palette" class="palette-grid" role="group" aria-label="Preset color swatches"></div>
+    </section>
+
+    <!-- 3. BELOW PALETTE: Replay, Speeds, Undo/Redo, PNG & Clear -->
+    <section class="tools-dock px-box" aria-label="History, replay, and board controls">
+      <div class="tool-row">
+        <div class="group" role="group" aria-label="Time-lapse replay controls">
+          <button type="button" id="replayBtn" class="px-btn replay" disabled>► REPLAY</button>
+          <button type="button" data-speed="1" class="px-btn is-sm speed-btn is-active">1X</button>
+          <button type="button" data-speed="2" class="px-btn is-sm speed-btn">2X</button>
+          <button type="button" data-speed="4" class="px-btn is-sm speed-btn">4X</button>
+        </div>
+
+        <div class="group" role="group" aria-label="History and export actions">
+          <button type="button" id="undoBtn" class="px-btn is-sm" title="Undo (Ctrl+Z)" disabled>UNDO</button>
+          <button type="button" id="redoBtn" class="px-btn is-sm" title="Redo (Ctrl+Y)" disabled>REDO</button>
+          <button type="button" id="exportBtn" class="px-btn is-sm" title="Export artwork as PNG">PNG</button>
+          <button type="button" id="clearBtn" class="px-btn is-sm danger">CLEAR</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="stats-row">
+        <span>UNDO: <strong id="undoCount">0</strong></span>
+        <span>REDO: <strong id="redoCount">0</strong></span>
+        <output id="replayLabel" aria-live="polite">READY</output>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Classic deferred scripts: zero external CDNs/libraries, works on file:// and http:// -->
+  <script src="js/history.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/replay.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
