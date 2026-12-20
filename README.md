@@ -2,7 +2,7 @@
 
 A zero-library **Vanilla HTML5, CSS3, and JavaScript** pixel art editor built on a pure DOM **16×16 CSS Grid** using **event delegation**, a branching **Undo/Redo** history stack, **Time-Lapse Replay**, and **`localStorage` auto-save**.
 
-> **Live Demo:** _Add your deployed Vercel / GitHub Pages URL here_
+> **Live Demo:** https://pixelreplay-blond.vercel.app/
 
 ## Screenshots & Demo Recording
 
